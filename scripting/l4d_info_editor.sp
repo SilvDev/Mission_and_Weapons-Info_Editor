@@ -18,7 +18,7 @@
 
 
 
-#define PLUGIN_VERSION		"1.30"
+#define PLUGIN_VERSION		"1.31"
 
 /*======================================================================================
 	Plugin Info:
@@ -31,6 +31,9 @@
 
 ========================================================================================
 	Change Log:
+
+1.31 (26-Dec-2026)
+	- Plugin now loads the prefix configs from plugin start. Thanks to "fx001" for reporting.
 
 1.30 (04-Jun-2026)
 	- L4D2: Fixed 3rd party melee weapons breaking in a recent updated. Thanks to "f1993062317" for reporting.
@@ -360,9 +363,6 @@ public void OnPluginStart()
 	g_hCvarDifficulty.AddChangeHook(ConVarChanged_Diff);
 	g_hCvarSuffixMission.AddChangeHook(ConVarChanged_Suff);
 	g_hCvarSuffixWeapons.AddChangeHook(ConVarChanged_Suff);
-	ConVarChanged_Mode(null, "", "");
-	ConVarChanged_Diff(null, "", "");
-	ConVarChanged_Suff(null, "", "");
 
 
 
@@ -573,6 +573,14 @@ public void OnMapStart()
 public void OnMapEnd()
 {
 	g_bLoadNewMap = true;
+}
+
+public void OnConfigsExecuted()
+{
+	ConVarChanged_Mode(null, "", "");
+	ConVarChanged_Diff(null, "", "");
+	ConVarChanged_Suff(null, "", "");
+	LoadConfig();
 }
 
 void ConVarChanged_Mode(Handle convar, const char[] oldValue, const char[] newValue)
